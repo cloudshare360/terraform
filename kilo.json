@@ -13,7 +13,7 @@
   "permission": {
     "bash": "allow",
     "edit": {
-      "terraform-with-aws-emulator-floci/**": "allow",
+      "03-terraform-with-aws-emulator-floci/**": "allow",
       ".kilo/**": "allow",
       "AGENTS.md": "allow",
       "*": "ask"

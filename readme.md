@@ -2,10 +2,23 @@
 
 Terraform examples targeting the Floci AWS emulator (localhost:4566), organized by Day 01-08.
 
+## Project Sequence (Learning Order)
+
+| Index | Folder | Description |
+|-------|--------|-------------|
+| 01 | `.devcontainer/` | Development environment setup (Floci emulator, Terraform, tools) |
+| 02 | `02-terraform/` | Terraform Zero to Hero course — Day 01 through Day 08 |
+| 03 | `03-terraform-with-aws-emulator-floci/` | Hands-on Floci AWS emulator practice — Day 01 through Day 08 + floci-quickstart |
+| 04 | `04-Terraform-Associate-1/` | Terraform Associate certification study guide (PDF) |
+| 05 | `05-Udemy_Business_Terraform_AWS/` | Udemy Terraform for AWS course (PDF) |
+| 06 | `06-Skillsoft_Percipio_Terraform_AWS/` | Skillsoft Percipio Terraform AWS course (PDF) |
+| 07 | `07-Coursera_Terraform_AWS/` | Coursera Terraform in AWS course (PDF) |
+| 08 | `08-LinkedIn_Learning_Terraform_AWS/` | LinkedIn Learning Terraform AWS course (PDF) |
+
 ## Project Structure
 
 ```
-terraform-with-aws-emulator-floci/
+03-terraform-with-aws-emulator-floci/
   Day-01-Getting-Started/main.tf              — Single EC2 instance
   Day-02-Providers-Variables-Conditions/main.tf  — Multi-provider aliases, conditionals
   Day-03-Terraform-Modules/
@@ -66,7 +79,7 @@ terraform import <resource> <id>   # Import existing resource (Day-08)
 ## Running the Examples
 
 ```bash
-cd terraform-with-aws-emulator-floci/Day-01-Getting-Started
+cd 03-terraform-with-aws-emulator-floci/Day-01-Getting-Started
 terraform init
 terraform plan
 terraform apply

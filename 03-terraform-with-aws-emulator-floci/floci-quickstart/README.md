@@ -29,7 +29,7 @@ Key capabilities:
 ## Usage
 
 ```bash
-cd terraform-with-aws-emulator-floci/floci-quickstart
+cd 03-terraform-with-aws-emulator-floci/floci-quickstart
 terraform init
 terraform plan
 terraform apply
