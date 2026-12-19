@@ -63,3 +63,16 @@ terraform validate
 ## Next Step
 
 Proceed to Day-02 to learn about providers, variables, and conditions.
+
+## Clean Up / Destroy
+
+To destroy all resources created by this configuration and avoid AWS charges:
+
+```bash
+cd 01-Getting-Started-with-Terraform
+terraform destroy -auto-approve
+```
+
+This terminates the EC2 instance and removes it from Terraform state. Always run `terraform destroy` after testing to avoid incurring AWS bills for running EC2 instances.
+
+> **Note:** `terraform destroy` only removes resources tracked in Terraform state. If you created resources manually in the AWS Console, delete those separately.
