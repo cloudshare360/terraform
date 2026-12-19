@@ -4,7 +4,7 @@
 
 | Index | Folder | Description |
 |-------|--------|-------------|
-| 01 | `.devcontainer/` | Development environment setup (Floci emulator, Terraform, tools) |
+| 01 | `01-devcontainer/` | Development environment setup (Floci emulator, Terraform, tools) |
 | 02 | `02-terraform/` | Terraform Zero to Hero course — Day 01 through Day 08 |
 | 03 | `03-terraform-with-aws-emulator-floci/` | Hands-on Floci AWS emulator practice — Day 01 through Day 08 + floci-quickstart |
 | 04 | `04-Terraform-Associate-1/` | Terraform Associate certification study guide (PDF) |
@@ -58,9 +58,9 @@
 
 ## Floci Devcontainer
 
-- `.devcontainer/Dockerfile` — Installs floci CLI
-- `.devcontainer/docker-compose.yml` — `floci` service on port 4566, `dev` service depends on it
-- `.devcontainer/post-create.sh` — Verifies floci installation
+- `01-devcontainer/Dockerfile` — Installs floci CLI
+- `01-devcontainer/docker-compose.yml` — `floci` service on port 4566, `dev` service depends on it
+- `01-devcontainer/post-create.sh` — Verifies floci installation
 - Env: `AWS_ENDPOINT_URL=http://floci:4566`, `AWS_ACCESS_KEY_ID=test`, `AWS_SECRET_ACCESS_KEY=test`, `AWS_DEFAULT_REGION=us-east-1`
 
 ## Known Issues / Constraints

@@ -20,7 +20,7 @@ services:
   dev:
     build:
       context: ..
-      dockerfile: .devcontainer/Dockerfile
+      dockerfile: 01-devcontainer/Dockerfile
     depends_on:
       - docker
       - floci
