@@ -54,14 +54,21 @@ variable "vault_token" {
   sensitive   = true
 }
 
-variable "secret_path" {
-  description = "Path to the Vault KV secret"
+variable "vault_mount" {
+  description = "Vault KV mount point"
   type        = string
-  default     = "secret/data/day-07-app-config"
+  default     = "secret"
+}
+
+variable "vault_secret_name" {
+  description = "Name of the Vault KV secret"
+  type        = string
+  default     = "day-07-app-config"
 }
 
 data "vault_kv_secret_v2" "app_config" {
-  path = var.secret_path
+  mount = var.vault_mount
+  name  = var.vault_secret_name
 }
 
 resource "aws_instance" "my_instance" {
@@ -70,7 +77,7 @@ resource "aws_instance" "my_instance" {
 
   tags = {
     Name = "day-07-vault-instance"
-    Secret = data.vault_kv_secret_v2.app_config.data["foo"]
+    Secret = try(data.vault_kv_secret_v2.app_config.data["foo"], "default-secret")
   }
 }
 

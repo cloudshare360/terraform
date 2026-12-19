@@ -17,7 +17,12 @@ provider "aws" {
   skip_region_validation    = true
 
   endpoints {
-    ec2 = var.aws_endpoint_url
+    ec2            = var.aws_endpoint_url
+    s3             = var.aws_endpoint_url
+    iam            = var.aws_endpoint_url
+    cloudwatch     = var.aws_endpoint_url
+    autoscaling    = var.aws_endpoint_url
+    elasticloadbalancing = var.aws_endpoint_url
   }
 }
 

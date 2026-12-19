@@ -16,7 +16,6 @@ provider "aws" {
 
   endpoints {
     ec2             = var.aws_endpoint_url
-    vpc             = var.aws_endpoint_url
     elasticloadbalancing = var.aws_endpoint_url
     iam             = var.aws_endpoint_url
     s3              = var.aws_endpoint_url
@@ -157,18 +156,6 @@ resource "aws_instance" "example" {
   subnet_id     = aws_subnet.public.id
   key_name      = var.key_name
   vpc_security_group_ids = [aws_security_group.ssh_sg.id]
-
-  provisioner "file" {
-    source      = "scripts/hello.sh"
-    destination = "/tmp/hello.sh"
-  }
-
-  provisioner "remote-exec" {
-    inline = [
-      "chmod +x /tmp/hello.sh",
-      "/tmp/hello.sh",
-    ]
-  }
 
   provisioner "local-exec" {
     command = "echo Instance ${aws_instance.example.id} created in ${var.environment}"

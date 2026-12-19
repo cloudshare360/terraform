@@ -1,16 +1,86 @@
+# Terraform with Floci AWS Emulator
 
-https://gale.udemy.com/course/terraform-for-the-absolute-beginners/learn/lecture/27877152#overview
+Terraform examples targeting the Floci AWS emulator (localhost:4566), organized by Day 01-08.
 
-https://github.com/cloudshare360/terraform-for-the-absolute-beginners-udemy/blob/main/Terraform-Associate-1.pdf
+## Project Structure
 
-https://kodekloud.com/pages/community
+```
+terraform-with-aws-emulator-floci/
+  Day-01-Getting-Started/main.tf              — Single EC2 instance
+  Day-02-Providers-Variables-Conditions/main.tf  — Multi-provider aliases, conditionals
+  Day-03-Terraform-Modules/
+    main.tf                                   — Reusable module with aliased provider
+    modules/ec2_instance/
+      main.tf, provider.tf, outputs.tf
+  Day-04-Remote-Backend-State-Locking/main.tf   — S3 backend + DynamoDB locking
+  Day-05-VPC-EC2-Provisioners/
+    main.tf                                   — VPC, subnet, IGW, route table, SG, EC2
+    scripts/hello.sh
+  Day-06-Terraform-Workspaces/
+    main.tf, variables.tf                     — Workspace-based isolation
+  Day-07-HashiCorp-Vault-Integration/main.tf  — Vault KV secret + EC2 tag
+  Day-08-Import-Drift-Detection/main.tf       — Import block + drift detection
+```
 
+## Prerequisites
 
-[Terraform in AWS from Basics to Guru](https://www.coursera.org/specializations/pearson-terraform-in-aws-from-basics-to-guru)
-----------------------------------
+- Terraform >= 1.0
+- Floci AWS emulator running on `localhost:4566` (or `floci:4566` inside devcontainer)
+- AWS credentials: `test/test` (Floci does not validate credentials)
 
-https://www.coursera.org/learn/pearson-essential-terraform-in-aws-video-course-nhzoj/home/module/1
+## Devcontainer
 
+The `.devcontainer/` directory includes a Floci service on port 4566:
 
-https://github.com/daveprowse/tac-course
+- `.devcontainer/Dockerfile` — Installs floci CLI + Terraform
+- `.devcontainer/docker-compose.yml` — `floci` service on port 4566, `dev` service depends on it
+- `.devcontainer/post-create.sh` — Verifies floci installation
 
+Environment variables set in devcontainer:
+- `AWS_ENDPOINT_URL=http://floci:4566`
+- `AWS_ACCESS_KEY_ID=test`
+- `AWS_SECRET_ACCESS_KEY=test`
+- `AWS_DEFAULT_REGION=us-east-1`
+
+## Key Conventions
+
+- All providers target Floci emulator: `endpoints { ec2 = var.aws_endpoint_url }` (+ s3, iam, etc. where applicable)
+- Credentials: `skip_credentials_validation = true`, `skip_region_validation = true`
+- Default region: `us-east-1`, default endpoint: `http://localhost:4566`
+- Provider version: `~> 5.0` (aws), `~> 4.0` (vault)
+- Terraform version: `>= 1.0`
+
+## Common Commands
+
+```bash
+terraform init          # Initialize (provider download)
+terraform validate      # Validate configuration syntax
+terraform plan          # Plan changes
+terraform apply         # Apply changes
+terraform destroy       # Destroy resources
+terraform workspace new <name>   # Create new workspace (Day-06)
+terraform workspace select <name>  # Select workspace (Day-06)
+terraform import <resource> <id>   # Import existing resource (Day-08)
+```
+
+## Running the Examples
+
+```bash
+cd terraform-with-aws-emulator-floci/Day-01-Getting-Started
+terraform init
+terraform plan
+terraform apply
+```
+
+## Known Issues / Constraints
+
+- Day-05 provisioners (file/remote-exec/local-exec) require SSH/connectivity — may not work against Floci emulator without a running SSH target
+- Day-04 S3 backend requires unique bucket name and DynamoDB table; backend endpoints are commented out for Floci
+- Day-07 Vault secret access `data["foo"]` errors if key missing — use defensive lookup
+
+## Resources
+
+- Terraform Zero to Hero course: https://gale.udemy.com/course/terraform-for-the-absolute-beginners/learn/lecture/27877152#overview
+- Terraform Associate study guide: https://github.com/cloudshare360/terraform-for-the-absolute-beginners-udemy/blob/main/Terraform-Associate-1.pdf
+- Terraform in AWS from Basics to Guru (Coursera): https://www.coursera.org/specializations/pearson-terraform-in-aws-from-basics-to-guru
+- Dave Prowse Terraform course: https://github.com/daveprowse/tac-course

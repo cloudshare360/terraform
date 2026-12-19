@@ -1,0 +1,30 @@
+{
+  "$schema": "https://app.kilo.ai/config.json",
+  "model": "kilo/kilo-auto/free",
+  "default_agent": "code",
+  "instructions": ["AGENTS.md"],
+  "snapshot": true,
+  "share": "manual",
+  "autoupdate": "notify",
+  "compaction": {
+    "auto": true,
+    "prune": true
+  },
+  "permission": {
+    "bash": "allow",
+    "edit": {
+      "terraform-with-aws-emulator-floci/**": "allow",
+      ".kilo/**": "allow",
+      "AGENTS.md": "allow",
+      "*": "ask"
+    },
+    "read": "allow",
+    "glob": "allow",
+    "grep": "allow",
+    "task": "allow",
+    "skill": "allow"
+  },
+  "skills": {
+    "paths": [".kilo/skill"]
+  }
+}

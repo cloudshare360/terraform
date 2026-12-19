@@ -7,25 +7,14 @@ terraform {
       version = "~> 5.0"
     }
   }
-}
 
-# Configure the AWS provider to target the Floci emulator.
-# Replace the S3 bucket name with a globally unique name and ensure
-# the DynamoDB table exists before enabling state locking.
-terraform {
   backend "s3" {
     bucket         = "replace-with-unique-tfstate-bucket"
     key            = "day-04-remote-backend/terraform.tfstate"
     region         = "us-east-1"
     dynamodb_table = "terraform-lock"
     encrypt        = true
-    # When targeting Floci, override the endpoint:
-    # skip_credentials_validation = true
-    # skip_region_validation    = true
-    # endpoints {
-    #   s3       = "http://localhost:4566"
-    #   dynamodb = "http://localhost:4566"
-    # }
+    endpoint       = "http://localhost:4566"
   }
 }
 
