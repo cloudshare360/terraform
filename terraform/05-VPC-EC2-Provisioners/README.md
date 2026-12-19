@@ -6,16 +6,75 @@ Use Terraform provisioners (`file`, `remote-exec`, `local-exec`) to bootstrap EC
 ## Source
 Based on [Terraform Zero to Hero - Day 5](https://youtu.be/JEDp4orr_K8) by Abhishek Veeramalla.
 
+## Provisioners
+
+Terraform provisioners are mechanisms for executing actions on resources during creation and destruction. They facilitate customization of resources after they are provisioned.
+
+### 1. file Provisioner
+
+The `file` provisioner is used to copy files or directories from the local machine to a remote machine. This is useful for deploying configuration files, scripts, or other assets to a provisioned instance.
+
+```hcl
+provisioner "file" {
+  source      = "local/path/to/localfile.txt"
+  destination = "/path/on/remote/instance/file.txt"
+  connection {
+    type     = "ssh"
+    user     = "ec2-user"
+    private_key = file("~/.ssh/id_rsa")
+  }
+}
+```
+
+### 2. remote-exec Provisioner
+
+The `remote-exec` provisioner is used to run scripts or commands on a remote machine over SSH or WinRM connections. It's often used to configure or install software on provisioned instances.
+
+```hcl
+provisioner "remote-exec" {
+  inline = [
+    "sudo yum update -y",
+    "sudo yum install -y httpd",
+    "sudo systemctl start httpd",
+  ]
+
+  connection {
+    type        = "ssh"
+    user        = "ec2-user"
+    private_key = file("~/.ssh/id_rsa")
+    host        = aws_instance.example.public_ip
+  }
+}
+```
+
+### 3. local-exec Provisioner
+
+The `local-exec` provisioner is used to run scripts or commands locally on the machine where Terraform is executed. It is useful for tasks that don't require remote execution.
+
+```hcl
+provisioner "local-exec" {
+  command = "echo 'This is a local command'"
+}
+```
+
+### Provisioner Lifecycle
+
+Provisioners run only during `create`, not on every `apply` (unless using `when = always` or `on_failure = continue`). This is an important distinction from user_data, which runs at boot time.
+
 ## Hands-On Code
+
 All code for this day lives in `05-VPC-EC2-Provisioners/`.
 
 ### Files
+
 | File | Purpose |
 |------|---------|
 | `main.tf` | VPC, subnet, IGW, route table, security group, key pair, EC2 with provisioners |
 | `app.py` | Flask application copied to the EC2 instance |
+| `scripts/hello.sh` | Provisioner script for Day-05 |
 
 ### `main.tf` (key sections)
+
 ```hcl
 provider "aws" {
   region = "us-east-1"
@@ -63,6 +122,7 @@ resource "aws_instance" "server" {
 ```
 
 ### `app.py`
+
 ```python
 from flask import Flask
 
@@ -106,7 +166,7 @@ terraform destroy  # clean up when done
 ### Validation
 ```bash
 terraform fmt -check
-# Note: terraform validate will error on file("~/.ssh/id_rsa.pub) unless the SSH key file exists locally.
+# Note: terraform validate will error on file("~/.ssh/id_rsa.pub") unless the SSH key file exists locally.
 # This is expected — create your SSH key first, then validation passes.
 ```
 

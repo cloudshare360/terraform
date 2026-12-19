@@ -6,10 +6,42 @@ Create and consume reusable Terraform modules to provision EC2 instances with cl
 ## Source
 Based on [Terraform Zero to Hero - Day 3](https://youtu.be/xBWmBPVTums) by Abhishek Veeramalla.
 
+## Modules
+
+The advantage of using Terraform modules in your infrastructure as code (IaC) projects lies in improved organization, reusability, and maintainability. Here are the key benefits:
+
+1. **Modularity** — Terraform modules allow you to break down your infrastructure configuration into smaller, self-contained components. Each module handles a specific piece of functionality (e.g., an EC2 instance, a database, or a network configuration).
+2. **Reusability** — With modules, you can create reusable templates for common infrastructure components instead of rewriting similar configurations for multiple projects.
+3. **Simplified Collaboration** — Different team members can work on separate modules independently, then combine them to build complex infrastructure deployments.
+4. **Versioning and Maintenance** — Modules can have their own versioning, making it easier to manage updates and changes without breaking existing deployments.
+5. **Abstraction** — Modules can abstract away the complexity of underlying resources, allowing users to focus on high-level parameters.
+6. **Testing and Validation** — Modules can be individually tested and validated before being used in multiple projects.
+7. **Documentation** — Modules promote self-documentation through variables, outputs, and resource dependencies.
+8. **Scalability** — As your infrastructure grows, modules provide a scalable approach to managing complexity.
+9. **Security and Compliance** — Modules can encapsulate security and compliance best practices.
+
+### Local Values and Data Sources
+
+Simplify complex expressions using local values. Dive into data sources and learn how to fetch data from existing resources or external systems.
+
+### Using Variables and Inputs with Modules
+
+Explore the versatility of using variables within modules to customize their behavior.
+
+### Leveraging Outputs from Modules
+
+Utilize module outputs to access critical information or propagate data to your root configuration.
+
+### Exploring Terraform Registry for Modules
+
+Discover pre-built, community-contributed modules and learn how to incorporate them into your own configurations.
+
 ## Hands-On Code
+
 All code for this day lives in `03-Terraform-Modules/`.
 
 ### Module Structure
+
 ```
 03-Terraform-Modules/
 ├── main.tf                  # Root module: calls the ec2_instance module
@@ -21,6 +53,7 @@ All code for this day lives in `03-Terraform-Modules/`.
 ```
 
 ### `main.tf` (root)
+
 ```hcl
 provider "aws" {
   region = "us-east-1"
@@ -35,6 +68,7 @@ module "ec2_instance" {
 ```
 
 ### `modules/ec2_instance/main.tf`
+
 ```hcl
 provider "aws" {
   region = "us-east-1"
@@ -49,6 +83,7 @@ resource "aws_instance" "example" {
 ```
 
 ### `modules/ec2_instance/variables.tf`
+
 ```hcl
 variable "ami_value" {
     description = "value for the ami"
@@ -64,6 +99,7 @@ variable "subnet_id_value" {
 ```
 
 ### `modules/ec2_instance/outputs.tf`
+
 ```hcl
 output "public-ip-address" {
   value = aws_instance.example.public_ip

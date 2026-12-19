@@ -120,6 +120,29 @@ terraform validate
 - Workspaces are ideal for dev/stage/prod of the same application
 - Backend configuration (remote state) interacts with workspaces — each workspace gets a separate state key
 
+### Clean Up / Destroy
+
+To destroy resources in the current workspace:
+
+```bash
+terraform destroy -auto-approve
+```
+
+To clean up all workspaces, repeat for each workspace:
+
+```bash
+terraform workspace select dev
+terraform destroy -auto-approve
+
+terraform workspace select prod
+terraform destroy -auto-approve
+
+terraform workspace select default
+terraform destroy -auto-approve
+```
+
+With Floci (AWS emulator) there is no bill, but `terraform destroy` is the equivalent cleanup step you would use against real AWS to avoid charges.
+
 ## Previous Step
 
 Return to [Day-05 Real-Time Task Provisioners](../05-VPC-EC2-Provisioners/README.md) to review Terraform provisioners.
