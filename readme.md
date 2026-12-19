@@ -7,7 +7,7 @@ Terraform examples targeting the Floci AWS emulator (localhost:4566), organized 
 | Index | Folder | Description |
 |-------|--------|-------------|
 | 01 | `01-devcontainer/` | Development environment setup (Floci emulator, Terraform, tools) |
-| 02 | `02-terraform/` | Terraform Zero to Hero course — Day 01 through Day 08 |
+| 02 | `02-terraform-zero-to-hero/` | Terraform Zero to Hero course — Day 01 through Day 08 |
 | 03 | `03-terraform-with-aws-emulator-floci/` | Hands-on Floci AWS emulator practice — Day 01 through Day 08 + floci-quickstart |
 | 04 | `04-Terraform-Associate-1/` | Terraform Associate certification study guide (PDF) |
 | 05 | `05-Udemy_Business_Terraform_AWS/` | Udemy Terraform for AWS course (PDF) |

@@ -5,7 +5,7 @@
 | Index | Folder | Description |
 |-------|--------|-------------|
 | 01 | `01-devcontainer/` | Development environment setup (Floci emulator, Terraform, tools) |
-| 02 | `02-terraform/` | Terraform Zero to Hero course — Day 01 through Day 08 |
+| 02 | `02-terraform-zero-to-hero/` | Terraform Zero to Hero course — Day 01 through Day 08 |
 | 03 | `03-terraform-with-aws-emulator-floci/` | Hands-on Floci AWS emulator practice — Day 01 through Day 08 + floci-quickstart |
 | 04 | `04-Terraform-Associate-1/` | Terraform Associate certification study guide (PDF) |
 | 05 | `05-Udemy_Business_Terraform_AWS/` | Udemy Terraform for AWS course (PDF) |
@@ -15,7 +15,7 @@
 
 ## Project Structure
 
-### 02-terraform/ — Terraform Zero to Hero Course
+### 02-terraform-zero-to-hero/ — Terraform Zero to Hero Course
 
 - `01-Getting-Started-with-Terraform/` — Day-01: Single EC2 instance
 - `02-Providers-Variables-Conditions/` — Day-02: Multi-provider aliases, conditionals

@@ -30,12 +30,12 @@ git config --global init.defaultBranch main || true
 git config --global pull.rebase false || true
 
 # Create workspace directories for practice
-mkdir -p /workspaces/terraform/02-terraform/aws/vpc
-mkdir -p /workspaces/terraform/02-terraform/aws/ec2
-mkdir -p /workspaces/terraform/02-terraform/aws/s3
-mkdir -p /workspaces/terraform/02-terraform/aws/iam
-mkdir -p /workspaces/terraform/02-terraform/aws/lambda
-mkdir -p /workspaces/terraform/02-terraform/modules
+mkdir -p /workspaces/terraform/02-terraform-zero-to-hero/aws/vpc
+mkdir -p /workspaces/terraform/02-terraform-zero-to-hero/aws/ec2
+mkdir -p /workspaces/terraform/02-terraform-zero-to-hero/aws/s3
+mkdir -p /workspaces/terraform/02-terraform-zero-to-hero/aws/iam
+mkdir -p /workspaces/terraform/02-terraform-zero-to-hero/aws/lambda
+mkdir -p /workspaces/terraform/02-terraform-zero-to-hero/modules
 mkdir -p /workspaces/terraform/cicd/gitlab
 mkdir -p /workspaces/terraform/cicd/github
 mkdir -p /workspaces/terraform/scripts
