@@ -52,5 +52,10 @@ terraform validate
 - The S3 bucket name `abhisheksterraform2023project` must be globally unique — change it before applying.
 - Replace AMI IDs (`ami-0261755bbcb8c4a84`) with ones valid for your region.
 
+## Previous Step
+
+Return to [Day-01 Getting Started](./Day-01-Getting-Started-with-Terraform.md) to review core Terraform workflow.
+
 ## Next Step
+
 Proceed to [Day-03 Terraform Modules](./Day-03-Terraform-Modules.md) to learn about Terraform modules.

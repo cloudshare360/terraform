@@ -133,7 +133,12 @@ terraform validate
 - After import, run `terraform plan` to see if the real resource matches your config (drift)
 - Use `terraform state show` to inspect imported state
 
+## Previous Step
+
+Return to [Day-07 HashiCorp Vault](./Day-07-HashiCorp-Vault.md) to review Vault integration for secrets management.
+
 ## Next Step
+
 You've completed the Zero to Hero series! You now know:
 - Day-01: Core workflow (init, plan, apply, destroy)
 - Day-02: Providers, variables, conditions, VPC + EC2 + ALB

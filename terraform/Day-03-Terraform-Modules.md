@@ -98,5 +98,10 @@ terraform fmt -check
 terraform validate
 ```
 
+## Previous Step
+
+Return to [Day-02 Providers Variables Conditions](./Day-02-Providers-Variables-Conditions.md) to review providers, variables, and conditions.
+
 ## Next Step
+
 Proceed to [Day-04 Remote Backend Locking](./Day-04-Remote-Backend-Locking.md) to learn about remote backends and state locking.

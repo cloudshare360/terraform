@@ -115,5 +115,10 @@ terraform fmt -check
 - The `remote-exec` provisioner requires SSH access to the instance (security group must allow port 22)
 - Provisioners run only during `create`, not on every `apply` (unless using `when = always` or `on_failure = continue`)
 
+## Previous Step
+
+Return to [Day-04 Remote Backend Locking](./Day-04-Remote-Backend-Locking.md) to review remote backends and state locking.
+
 ## Next Step
+
 Proceed to [Day-06 Terraform Workspaces](./Day-06-Terraform-Workspaces.md) to learn about Terraform workspaces for multi-environment deployments.

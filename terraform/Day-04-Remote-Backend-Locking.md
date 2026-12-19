@@ -94,5 +94,10 @@ terraform validate
 - Replace AMI and subnet IDs with values valid for your region
 - The DynamoDB table must exist before enabling locking (or create it via `aws_dynamodb_table` resource)
 
+## Previous Step
+
+Return to [Day-03 Terraform Modules](./Day-03-Terraform-Modules.md) to review reusable infrastructure modules.
+
 ## Next Step
+
 Proceed to [Day-05 Real-Time Task Provisioners](./Day-05-Real-Time-Task-Provisioners.md) to learn about Terraform provisioners.

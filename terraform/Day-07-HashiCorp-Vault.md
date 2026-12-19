@@ -89,5 +89,10 @@ terraform validate
 - Never hardcode `role_id` or `secret_id` in version control — use environment variables or a secrets manager
 - Secrets read by data sources are stored in plaintext in `terraform.tfstate`
 
+## Previous Step
+
+Return to [Day-06 Terraform Workspaces](./Day-06-Terraform-Workspaces.md) to review Terraform workspaces.
+
 ## Next Step
+
 Proceed to [Day-08 Interview Scenarios](./Day-08-Interview-Scenarios.md) to learn about importing existing infrastructure and drift detection.

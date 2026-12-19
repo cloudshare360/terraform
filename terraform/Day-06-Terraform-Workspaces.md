@@ -120,5 +120,10 @@ terraform validate
 - Workspaces are ideal for dev/stage/prod of the same application
 - Backend configuration (remote state) interacts with workspaces — each workspace gets a separate state key
 
+## Previous Step
+
+Return to [Day-05 Real-Time Task Provisioners](./Day-05-Real-Time-Task-Provisioners.md) to review Terraform provisioners.
+
 ## Next Step
+
 Proceed to [Day-07 HashiCorp Vault](./Day-07-HashiCorp-Vault.md) to learn about HashiCorp Vault integration with Terraform.
