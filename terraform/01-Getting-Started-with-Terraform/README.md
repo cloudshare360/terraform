@@ -75,4 +75,4 @@ This terminates the EC2 instance and removes it from Terraform state. Always run
 
 ## Next Step
 
-Proceed to [Day-02 Providers Variables Conditions](./Day-02-Providers-Variables-Conditions.md) to learn about providers, variables, and conditions.
+Proceed to [Day-02 Providers Variables Conditions](../02-Providers-Variables-Conditions/README.md) to learn about providers, variables, and conditions.

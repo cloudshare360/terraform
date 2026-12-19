@@ -1,45 +1,76 @@
-# Day-01 Getting Started
+# Day-01: Getting Started with Terraform
 
-Single EC2 instance provisioned on the Floci AWS emulator.
+## Learning Objective
 
-## Resources Created
+Understand Infrastructure as Code (IaC), the Terraform lifecycle, and provision your first EC2 instance on AWS.
 
-- `aws_instance.example` — EC2 instance (t2.micro)
+## Source
 
-## Prerequisites
+Based on [Terraform Zero to Hero - Day 1](https://youtu.be/fgp-t5SqQmM) by Abhishek Veeramalla.
 
-- Floci emulator running on `localhost:4566`
-- Terraform >= 1.0
+## Hands-On Code
 
-## Usage
+All code for this day lives in the `Day-01-Getting-Started/` folder.
 
-```bash
-cd Day-01-Getting-Started
+### `main.tf`
 
-# Set Floci environment variables
-export AWS_ACCESS_KEY_ID=test
-export AWS_SECRET_ACCESS_KEY=test
-export AWS_DEFAULT_REGION=us-east-1
-export AWS_ENDPOINT_URL=http://localhost:4566
+```hcl
+provider "aws" {
+    region = "us-east-1"  # Set your desired AWS region
+}
 
-# Initialize and apply
-terraform init
-terraform plan
-terraform apply -auto-approve
+resource "aws_instance" "example" {
+    ami           = "ami-0c55b159cbfafe1f0"  # Specify an appropriate AMI ID
+    instance_type = "t2.micro"
+}
 ```
 
-## Outputs
+## Step-by-Step Instructions
 
-- `instance_id` — ID of the EC2 instance
-- `instance_public_ip` — Public IP of the EC2 instance
-- `floci_endpoint` — Floci emulator endpoint
+### Prerequisites
 
-## Clean Up / Destroy
+1. Install Terraform (see `devcontainer` setup or [download](https://developer.hashicorp.com/terraform/downloads))
+2. Configure AWS credentials:
+   ```bash
+   aws configure
+   ```
+3. Choose a valid AMI ID for your region (the example uses `ami-0c55b159cbfafe1f0` for us-east-1)
 
-To destroy all resources created by this configuration:
+### Execute
+
+```bash
+terraform init
+terraform plan
+terraform apply
+terraform destroy  # clean up when done
+```
+
+### What You'll Learn
+
+- Writing a `provider "aws"` block
+- Declaring an `aws_instance` resource
+- The four core Terraform commands: `init`, `plan`, `apply`, `destroy`
+- How `terraform.tfstate` tracks your infrastructure
+
+### Validation
+
+```bash
+terraform fmt -check
+terraform validate
+```
+
+### Clean Up / Destroy
+
+To destroy all resources created by this configuration and avoid AWS charges:
 
 ```bash
 terraform destroy -auto-approve
 ```
 
-This terminates the EC2 instance and removes it from Terraform state. With Floci (AWS emulator) there is no bill, but `terraform destroy` is the equivalent cleanup step you would use against real AWS to avoid charges.
+This terminates the EC2 instance and removes it from Terraform state. Always run `terraform destroy` after testing to avoid incurring AWS bills for running EC2 instances.
+
+> **Note:** `terraform destroy` only removes resources tracked in Terraform state. If you created resources manually in the AWS Console, delete those separately.
+
+## Next Step
+
+Proceed to [Day-02 Providers Variables Conditions](../Day-02-Providers-Variables-Conditions/README.md) to learn about providers, variables, and conditions.

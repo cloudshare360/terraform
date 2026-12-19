@@ -122,8 +122,8 @@ terraform validate
 
 ## Previous Step
 
-Return to [Day-05 Real-Time Task Provisioners](./Day-05-Real-Time-Task-Provisioners.md) to review Terraform provisioners.
+Return to [Day-05 Real-Time Task Provisioners](../05-VPC-EC2-Provisioners/README.md) to review Terraform provisioners.
 
 ## Next Step
 
-Proceed to [Day-07 HashiCorp Vault](./Day-07-HashiCorp-Vault.md) to learn about HashiCorp Vault integration with Terraform.
+Proceed to [Day-07 HashiCorp Vault](../07-HashiCorp-Vault-Integration/README.md) to learn about HashiCorp Vault integration with Terraform.

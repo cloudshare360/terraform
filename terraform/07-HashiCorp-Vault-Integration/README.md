@@ -91,8 +91,8 @@ terraform validate
 
 ## Previous Step
 
-Return to [Day-06 Terraform Workspaces](./Day-06-Terraform-Workspaces.md) to review Terraform workspaces.
+Return to [Day-06 Terraform Workspaces](../06-Terraform-Workspaces/README.md) to review Terraform workspaces.
 
 ## Next Step
 
-Proceed to [Day-08 Interview Scenarios](./Day-08-Interview-Scenarios.md) to learn about importing existing infrastructure and drift detection.
+Proceed to [Day-08 Import & Drift Detection](../08-Import-Drift-Detection/README.md) to learn about importing existing infrastructure and drift detection.

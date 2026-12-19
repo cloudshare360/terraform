@@ -54,8 +54,8 @@ terraform validate
 
 ## Previous Step
 
-Return to [Day-01 Getting Started](./Day-01-Getting-Started-with-Terraform.md) to review core Terraform workflow.
+Return to [Day-01 Getting Started](../01-Getting-Started-with-Terraform/README.md) to review core Terraform workflow.
 
 ## Next Step
 
-Proceed to [Day-03 Terraform Modules](./Day-03-Terraform-Modules.md) to learn about Terraform modules.
+Proceed to [Day-03 Terraform Modules](../03-Terraform-Modules/README.md) to learn about Terraform modules.

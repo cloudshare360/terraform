@@ -100,8 +100,8 @@ terraform validate
 
 ## Previous Step
 
-Return to [Day-02 Providers Variables Conditions](./Day-02-Providers-Variables-Conditions.md) to review providers, variables, and conditions.
+Return to [Day-02 Providers Variables Conditions](../02-Providers-Variables-Conditions/README.md) to review providers, variables, and conditions.
 
 ## Next Step
 
-Proceed to [Day-04 Remote Backend Locking](./Day-04-Remote-Backend-Locking.md) to learn about remote backends and state locking.
+Proceed to [Day-04 Remote Backend Locking](../04-Remote-Backend-State-Locking/README.md) to learn about remote backends and state locking.

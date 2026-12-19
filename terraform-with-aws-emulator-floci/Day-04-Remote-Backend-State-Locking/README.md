@@ -1,50 +1,102 @@
-# Day-04 Remote Backend State Locking
+# Day-04: Remote Backend & State Locking
 
-S3 backend with DynamoDB state locking on the Floci AWS emulator.
+## Learning Objective
+Store Terraform state remotely in an S3 bucket and enable state locking with DynamoDB to prevent concurrent writes.
 
-## Resources Created
+## Source
+Based on [Terraform Zero to Hero - Day 4](https://youtu.be/UhNpn7lVRBY) by Abhishek Veeramalla.
 
-- `aws_instance.example` — EC2 instance (t2.micro)
-- `aws_s3_bucket.tfstate_bucket` — S3 bucket for Terraform state
-- `aws_dynamodb_table.terraform_lock` — DynamoDB table for state locking
+## Hands-On Code
+All code for this day lives in the `Day-04-Remote-Backend-State-Locking/` folder.
 
-## Prerequisites
+### Files
+| File | Purpose |
+|------|---------|
+| `backend.tf` | S3 backend configuration with DynamoDB locking |
+| `main.tf` | AWS provider, EC2 instance, S3 bucket, DynamoDB table for locking |
 
-- Floci emulator running on `localhost:4566`
-- Terraform >= 1.0
-- A unique S3 bucket name (update `replace-with-unique-tfstate-bucket`)
+### `backend.tf`
+```hcl
+terraform {
+  backend "s3" {
+    bucket         = "abhishek-s3-demo-xyz" # change this to a unique bucket name
+    key            = "abhi/terraform.tfstate"
+    region         = "us-east-1"
+    encrypt        = true
+    dynamodb_table = "terraform-lock"
+  }
+}
+```
 
-## Usage
+### `main.tf`
+```hcl
+provider "aws" {
+  region = "us-east-1"
+}
 
+resource "aws_instance" "abhishek" {
+  instance_type = "t2.micro"
+  ami = "ami-053b0d53c279acc90" # change this
+  subnet_id = "subnet-019ea91ed9b5252e7" # change this
+}
+
+resource "aws_s3_bucket" "s3_bucket" {
+  bucket = "abhishek-s3-demo-xyz" # change this
+}
+
+resource "aws_dynamodb_table" "terraform_lock" {
+  name           = "terraform-lock"
+  billing_mode   = "PAY_PER_REQUEST"
+  hash_key       = "LockID"
+
+  attribute {
+    name = "LockID"
+    type = "S"
+  }
+}
+```
+
+## Step-by-Step Instructions
+
+### Prerequisites
+1. Complete Day-01 through Day-03 first
+2. Create an S3 bucket (globally unique name) and a DynamoDB table named `terraform-lock` with partition key `LockID` (type String) — OR let Terraform create them via `main.tf`
+
+### Execute
 ```bash
-cd Day-04-Remote-Backend-State-Locking
+# 1. First, run without backend to create the S3 bucket and DynamoDB table
+terraform init -backend=false
+terraform apply
 
-# Set Floci environment variables
-export AWS_ACCESS_KEY_ID=test
-export AWS_SECRET_ACCESS_KEY=test
-export AWS_DEFAULT_REGION=us-east-1
-export AWS_ENDPOINT_URL=http://localhost:4566
-
-# Initialize and apply
+# 2. Then uncomment/configure the backend in backend.tf and re-init
 terraform init
 terraform plan
-terraform apply -auto-approve
+terraform apply
+terraform destroy  # clean up when done
 ```
 
-> **Note:** The S3 backend requires real AWS credentials and does not support `skip_credentials_validation`. It will not work against the Floci emulator directly. This configuration is intended for real AWS. The provider endpoints are configured for Floci compatibility, but the backend itself needs valid AWS credentials.
+### What You'll Learn
+- Remote state storage in S3
+- State locking with DynamoDB to prevent concurrent `apply` runs
+- `encrypt = true` for state at rest encryption
+- `backend "s3"` configuration block
+- Migrating from local to remote state
 
-## Outputs
-
-- `instance_id` — ID of the EC2 instance with remote state
-- `s3_bucket` — S3 bucket used for Terraform state
-- `dynamodb_table` — DynamoDB table used for state locking
-
-## Clean Up / Destroy
-
-To destroy all resources created by this configuration:
-
+### Validation
 ```bash
-terraform destroy -auto-approve
+terraform fmt -check
+terraform validate
 ```
 
-This terminates the EC2 instance, deletes the S3 bucket, and removes the DynamoDB table, then cleans up Terraform state. With Floci (AWS emulator) there is no bill, but `terraform destroy` is the equivalent cleanup step you would use against real AWS to avoid charges.
+### Important Notes
+- Replace `abhishek-s3-demo-xyz` with a globally unique S3 bucket name
+- Replace AMI and subnet IDs with values valid for your region
+- The DynamoDB table must exist before enabling locking (or create it via `aws_dynamodb_table` resource)
+
+## Previous Step
+
+Return to [Day-03 Terraform Modules](../Day-03-Terraform-Modules/README.md) to review reusable infrastructure modules.
+
+## Next Step
+
+Proceed to [Day-05 Real-Time Task Provisioners](../Day-05-VPC-EC2-Provisioners/README.md) to learn about Terraform provisioners.

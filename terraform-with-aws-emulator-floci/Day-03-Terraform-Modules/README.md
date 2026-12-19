@@ -1,51 +1,106 @@
-# Day-03 Terraform Modules
+# Day-03: Terraform Modules
 
-Reusable EC2 instance module with aliased provider targeting the Floci AWS emulator.
+## Learning Objective
+Create and consume reusable Terraform modules to provision EC2 instances with clean, parameterized interfaces.
 
-## Resources Created
+## Source
+Based on [Terraform Zero to Hero - Day 3](https://youtu.be/xBWmBPVTums) by Abhishek Veeramalla.
 
-- `aws_instance.example` (via module) — EC2 instance (t2.micro)
+## Hands-On Code
+All code for this day lives in the `Day-03-Terraform-Modules/` folder.
 
-## Module Structure
+### Module Structure
+```
+Day-03-Terraform-Modules/
+├── main.tf                  # Root module: calls the ec2_instance module
+└── modules/
+    └── ec2_instance/
+        ├── main.tf          # Module resource: aws_instance
+        ├── variables.tf     # Module input variables
+        └── outputs.tf       # Module output values
+```
 
-- `main.tf` — Module entry point, calls `./modules/ec2_instance`
-- `modules/ec2_instance/main.tf` — Module resource definition with aliased `aws.floci` provider
-- `modules/ec2_instance/provider.tf` — Aliased AWS provider configuration
-- `modules/ec2_instance/outputs.tf` — Module outputs
+### `main.tf` (root)
+```hcl
+provider "aws" {
+  region = "us-east-1"
+}
 
-## Prerequisites
+module "ec2_instance" {
+  source              = "./modules/ec2_instance"
+  ami_value           = "ami-053b0d53c279acc90" # replace this
+  instance_type_value = "t2.micro"
+  subnet_id_value     = "subnet-019ea91ed9b5252e7" # replace this
+}
+```
 
-- Floci emulator running on `localhost:4566`
-- Terraform >= 1.0
+### `modules/ec2_instance/main.tf`
+```hcl
+provider "aws" {
+  region = "us-east-1"
+}
 
-## Usage
+resource "aws_instance" "example" {
+    ami = var.ami_value
+    instance_type = var.instance_type_value
+    subnet_id = var.subnet_id_value
+    associate_public_ip_address = true
+}
+```
 
+### `modules/ec2_instance/variables.tf`
+```hcl
+variable "ami_value" {
+    description = "value for the ami"
+}
+
+variable "instance_type_value" {
+    description = "value for instance_type"
+}
+
+variable "subnet_id_value" {
+    description = "value for the subnet_id"
+}
+```
+
+### `modules/ec2_instance/outputs.tf`
+```hcl
+output "public-ip-address" {
+  value = aws_instance.example.public_ip
+}
+```
+
+## Step-by-Step Instructions
+
+### Prerequisites
+1. Complete Day-01 and Day-02 first
+2. Replace placeholder values (AMI ID, subnet ID) with values valid for your AWS account/region
+
+### Execute
 ```bash
-cd Day-03-Terraform-Modules
-
-# Set Floci environment variables
-export AWS_ACCESS_KEY_ID=test
-export AWS_SECRET_ACCESS_KEY=test
-export AWS_DEFAULT_REGION=us-east-1
-export AWS_ENDPOINT_URL=http://localhost:4566
-
-# Initialize and apply
 terraform init
 terraform plan
-terraform apply -auto-approve
+terraform apply
+terraform destroy  # clean up when done
 ```
 
-## Outputs
+### What You'll Learn
+- Module source paths (local `./modules/ec2_instance`)
+- Passing input variables to modules
+- Defining module variables with descriptions
+- Module outputs (e.g., public IP address)
+- Resource reuse through modules
 
-- `instance_id` — ID of the EC2 instance provisioned via module
-- `private_ip` — Private IP of the EC2 instance provisioned via module
-
-## Clean Up / Destroy
-
-To destroy all resources created by this configuration:
-
+### Validation
 ```bash
-terraform destroy -auto-approve
+terraform fmt -check
+terraform validate
 ```
 
-This terminates the EC2 instance created through the module and cleans up Terraform state. With Floci (AWS emulator) there is no bill, but `terraform destroy` is the equivalent cleanup step you would use against real AWS to avoid charges.
+## Previous Step
+
+Return to [Day-02 Providers Variables Conditions](../Day-02-Providers-Variables-Conditions/README.md) to review providers, variables, and conditions.
+
+## Next Step
+
+Proceed to [Day-04 Remote Backend Locking](../Day-04-Remote-Backend-State-Locking/README.md) to learn about remote backends and state locking.

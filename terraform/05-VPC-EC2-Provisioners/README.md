@@ -117,8 +117,8 @@ terraform fmt -check
 
 ## Previous Step
 
-Return to [Day-04 Remote Backend Locking](./Day-04-Remote-Backend-Locking.md) to review remote backends and state locking.
+Return to [Day-04 Remote Backend Locking](../04-Remote-Backend-State-Locking/README.md) to review remote backends and state locking.
 
 ## Next Step
 
-Proceed to [Day-06 Terraform Workspaces](./Day-06-Terraform-Workspaces.md) to learn about Terraform workspaces for multi-environment deployments.
+Proceed to [Day-06 Terraform Workspaces](../06-Terraform-Workspaces/README.md) to learn about Terraform workspaces for multi-environment deployments.

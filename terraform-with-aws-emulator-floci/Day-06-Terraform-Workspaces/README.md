@@ -1,67 +1,126 @@
-# Day-06 Terraform Workspaces
+# Day-06: Terraform Workspaces
 
-Workspace-based isolation example deploying an EC2 instance per workspace on the Floci AWS emulator.
+## Learning Objective
+Use Terraform workspaces to manage multiple environments (dev, stage, prod) with isolated state from a single codebase.
 
-## Resources Created
+## Source
+Based on [Terraform Zero to Hero - Day 6](https://youtu.be/5NJfIsMldA8) by Abhishek Veeramalla.
 
-- `aws_instance.example` — EC2 instance tagged with the current workspace name
+## Hands-On Code
+All code for this day lives in the `Day-06-Terraform-Workspaces/` folder.
 
-## Prerequisites
+### Files
+| File | Purpose |
+|------|---------|
+| `main.tf` | AWS provider, variables, EC2 module call with workspace-aware instance type |
+| `variables.tf` | Variables for region, endpoint, environment, instance type, AMI, subnet |
 
-- Floci emulator running on `localhost:4566`
-- Terraform >= 1.0
+### `main.tf`
+```hcl
+provider "aws" {
+  region = "us-east-1"
+}
 
-## Usage
+variable "ami" {
+  description = "value"
+}
 
+variable "instance_type" {
+  description = "value"
+  type = map(string)
+
+  default = {
+    "dev" = "t2.micro"
+    "stage" = "t2.medium"
+    "prod" = "t2.xlarge"
+  }
+}
+
+module "ec2_instance" {
+  source = "./modules/ec2_instance"
+  ami = var.ami
+  instance_type = lookup(var.instance_type, terraform.workspace, "t2.micro")
+}
+```
+
+### `terraform.tfvars`
+```hcl
+ami = "ami-053b0d53c279acc90"
+```
+
+### `modules/ec2_instance/main.tf`
+```hcl
+provider "aws" {
+    region = "us-east-1"
+}
+
+variable "ami" {
+  description = "This is AMI for the instance"
+}
+
+variable "instance_type" {
+  description = "This is the instance type, for example: t2.micro"
+}
+
+resource "aws_instance" "example" {
+    ami = var.ami
+    instance_type = var.instance_type
+}
+```
+
+## Step-by-Step Instructions
+
+### Prerequisites
+1. Complete Day-01 through Day-05 first
+2. Replace the AMI ID in `terraform.tfvars` with one valid for your region
+
+### Execute
 ```bash
-cd Day-06-Terraform-Workspaces
+# List workspaces
+terraform workspace list
 
-# Set Floci environment variables
-export AWS_ACCESS_KEY_ID=test
-export AWS_SECRET_ACCESS_KEY=test
-export AWS_DEFAULT_REGION=us-east-1
-export AWS_ENDPOINT_URL=http://localhost:4566
-
-# Initialize
-terraform init
-
-# Create and use workspaces
+# Create and use dev workspace
 terraform workspace new dev
 terraform workspace select dev
-terraform apply -auto-approve
+terraform init
+terraform apply
 
+# Create and use prod workspace
 terraform workspace new prod
 terraform workspace select prod
-terraform apply -auto-approve
+terraform apply
 
 # Show current workspace
 terraform workspace show
-```
 
-## Outputs
-
-- `instance_id` — ID of the EC2 instance in current workspace
-- `workspace` — Current Terraform workspace
-
-## Clean Up / Destroy
-
-To destroy resources in the current workspace:
-
-```bash
-terraform destroy -auto-approve
-```
-
-To clean up all workspaces, repeat for each workspace:
-
-```bash
-terraform workspace select dev
-terraform destroy -auto-approve
-
-terraform workspace select prod
-terraform destroy -auto-approve
-
+# Switch back to default
 terraform workspace select default
-terraform destroy -auto-approve
+terraform destroy  # clean up each workspace when done
 ```
 
-With Floci (AWS emulator) there is no bill, but `terraform destroy` is the equivalent cleanup step you would use against real AWS to avoid charges.
+### What You'll Learn
+- `terraform workspace new <name>` — create isolated state environments
+- `terraform workspace select <name>` — switch between workspaces
+- `terraform workspace show` — display current workspace
+- `terraform.workspace` interpolation — reference current workspace in config
+- `lookup()` function — map workspace names to instance types (dev=t2.micro, stage=t2.medium, prod=t2.xlarge)
+- Each workspace maintains its own `.terraform/terraform.tfstate`
+
+### Validation
+```bash
+terraform fmt -check
+terraform validate
+```
+
+### Important Notes
+- Workspaces are NOT for separating teams — use separate directories/state buckets for that
+- Workspaces are ideal for dev/stage/prod of the same application
+- Backend configuration (remote state) interacts with workspaces — each workspace gets a separate state key
+
+## Previous Step
+
+Return to [Day-05 Real-Time Task Provisioners](../Day-05-VPC-EC2-Provisioners/README.md) to review Terraform provisioners.
+
+## Next Step
+
+Proceed to [Day-07 HashiCorp Vault](../Day-07-HashiCorp-Vault-Integration/README.md) to learn about HashiCorp Vault integration with Terraform.

@@ -96,8 +96,8 @@ terraform validate
 
 ## Previous Step
 
-Return to [Day-03 Terraform Modules](./Day-03-Terraform-Modules.md) to review reusable infrastructure modules.
+Return to [Day-03 Terraform Modules](../03-Terraform-Modules/README.md) to review reusable infrastructure modules.
 
 ## Next Step
 
-Proceed to [Day-05 Real-Time Task Provisioners](./Day-05-Real-Time-Task-Provisioners.md) to learn about Terraform provisioners.
+Proceed to [Day-05 Real-Time Task Provisioners](../05-VPC-EC2-Provisioners/README.md) to learn about Terraform provisioners.
