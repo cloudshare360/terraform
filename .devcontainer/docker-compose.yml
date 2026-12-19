@@ -1,0 +1,27 @@
+services:
+  docker:
+    image: docker:dind
+    privileged: true
+    volumes:
+      - docker-data:/var/lib/docker
+    environment:
+      DOCKER_TLS_CERTDIR: ""
+
+  dev:
+    build:
+      context: ..
+      dockerfile: .devcontainer/Dockerfile
+    depends_on:
+      - docker
+    volumes:
+      - ..:/workspaces/terraform:cached
+      - /var/run/docker.sock:/var/run/docker.sock
+    environment:
+      DOCKER_HOST: tcp://docker:2375
+    cap_add:
+      - SYS_PTRACE
+    security_opt:
+      - seccomp=unconfined
+
+volumes:
+  docker-data:
