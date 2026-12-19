@@ -95,4 +95,4 @@ terraform validate
 - The DynamoDB table must exist before enabling locking (or create it via `aws_dynamodb_table` resource)
 
 ## Next Step
-Proceed to Day-05 to learn about Terraform provisioners.
+Proceed to [Day-05 Real-Time Task Provisioners](./Day-05-Real-Time-Task-Provisioners.md) to learn about Terraform provisioners.

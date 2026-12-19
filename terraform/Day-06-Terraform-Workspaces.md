@@ -121,4 +121,4 @@ terraform validate
 - Backend configuration (remote state) interacts with workspaces — each workspace gets a separate state key
 
 ## Next Step
-Proceed to Day-07 to learn about HashiCorp Vault integration with Terraform.
+Proceed to [Day-07 HashiCorp Vault](./Day-07-HashiCorp-Vault.md) to learn about HashiCorp Vault integration with Terraform.

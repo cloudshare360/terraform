@@ -116,4 +116,4 @@ terraform fmt -check
 - Provisioners run only during `create`, not on every `apply` (unless using `when = always` or `on_failure = continue`)
 
 ## Next Step
-Proceed to Day-06 to learn about Terraform workspaces for multi-environment deployments.
+Proceed to [Day-06 Terraform Workspaces](./Day-06-Terraform-Workspaces.md) to learn about Terraform workspaces for multi-environment deployments.

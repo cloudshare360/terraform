@@ -53,4 +53,4 @@ terraform validate
 - Replace AMI IDs (`ami-0261755bbcb8c4a84`) with ones valid for your region.
 
 ## Next Step
-Proceed to Day-03 to learn about Terraform modules.
+Proceed to [Day-03 Terraform Modules](./Day-03-Terraform-Modules.md) to learn about Terraform modules.

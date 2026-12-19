@@ -90,4 +90,4 @@ terraform validate
 - Secrets read by data sources are stored in plaintext in `terraform.tfstate`
 
 ## Next Step
-Proceed to Day-08 to learn about importing existing infrastructure and drift detection.
+Proceed to [Day-08 Interview Scenarios](./Day-08-Interview-Scenarios.md) to learn about importing existing infrastructure and drift detection.

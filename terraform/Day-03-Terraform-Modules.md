@@ -99,4 +99,4 @@ terraform validate
 ```
 
 ## Next Step
-Proceed to Day-04 to learn about remote backends and state locking.
+Proceed to [Day-04 Remote Backend Locking](./Day-04-Remote-Backend-Locking.md) to learn about remote backends and state locking.
