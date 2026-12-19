@@ -23,6 +23,7 @@ spring --version 2>/dev/null || true
 kilo --version 2>/dev/null || true
 claude --version 2>/dev/null || true
 codex --version 2>/dev/null || true
+floci --version 2>/dev/null || true
 
 # Configure git defaults
 git config --global init.defaultBranch main || true

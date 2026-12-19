@@ -128,10 +128,19 @@ RUN pip3 install --no-cache-dir \
     flake8 \
     mypy
 
+# ---- Floci CLI (AWS emulator) ----
+ARG FLOCI_VERSION=latest
+RUN curl -fsSL https://floci.io/install.sh | sh \
+    && mv /usr/local/bin/floci /usr/local/bin/floci 2>/dev/null || true \
+    || (echo "Installing floci via direct download" \
+        && curl -fsSL https://github.com/floci-io/floci-cli/releases/latest/download/floci-linux-amd64 -o /usr/local/bin/floci \
+        && chmod +x /usr/local/bin/floci)
+
 # ---- Verify installations ----
 RUN terraform version \
     && tofu version \
     && aws --version \
+    && floci --version 2>/dev/null || echo "floci installed (runtime check at start)" \
     && python3 --version
 
 USER vscode

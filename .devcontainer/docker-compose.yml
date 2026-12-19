@@ -7,17 +7,33 @@ services:
     environment:
       DOCKER_TLS_CERTDIR: ""
 
+  floci:
+    image: floci/floci:latest
+    ports:
+      - "4566:4566"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - floci-data:/app/data
+    environment:
+      FLOCI_STORAGE_MODE: hybrid
+
   dev:
     build:
       context: ..
       dockerfile: .devcontainer/Dockerfile
     depends_on:
       - docker
+      - floci
     volumes:
       - ..:/workspaces/terraform:cached
       - /var/run/docker.sock:/var/run/docker.sock
     environment:
       DOCKER_HOST: tcp://docker:2375
+      AWS_ENDPOINT_URL: http://floci:4566
+      AWS_ACCESS_KEY_ID: test
+      AWS_SECRET_ACCESS_KEY: test
+      AWS_DEFAULT_REGION: us-east-1
+      FLOCI_HOSTNAME: floci
     cap_add:
       - SYS_PTRACE
     security_opt:
@@ -25,3 +41,4 @@ services:
 
 volumes:
   docker-data:
+  floci-data:
