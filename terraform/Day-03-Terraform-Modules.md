@@ -1,17 +1,102 @@
-# Day-3 | Terraform Zero to Hero — Terraform Modules
+# Day-03: Terraform Modules
 
-- **Channel:** Abhishek.Veeramalla
-- **Video URL:** http://www.youtube.com/watch?v=xBWmBPVTums
-- **Playlist:** https://www.youtube.com/playlist?list=PLdpzxOOAlwvI0O4PeKVV1-yJoX2AqIWuf
-- **Published:** 2023-09-14 | **Duration:** 49m 50s
-- **Companion Repo:** https://github.com/iam-veeramalla/terraform-zero-to-hero
+## Learning Objective
+Create and consume reusable Terraform modules to provision EC2 instances with clean, parameterized interfaces.
 
-## Reference Layout & Snippets
+## Source
+Based on [Terraform Zero to Hero - Day 3](https://youtu.be/xBWmBPVTums) by Abhishek Veeramalla.
+
+## Hands-On Code
+All code for this day lives in `03-Terraform-Modules/`.
+
+### Module Structure
+```
+03-Terraform-Modules/
+├── main.tf                  # Root module: calls the ec2_instance module
+└── modules/
+    └── ec2_instance/
+        ├── main.tf          # Module resource: aws_instance
+        ├── variables.tf     # Module input variables
+        └── outputs.tf       # Module output values
+```
+
+### `main.tf` (root)
 ```hcl
+provider "aws" {
+  region = "us-east-1"
+}
+
 module "ec2_instance" {
   source              = "./modules/ec2_instance"
-  ami_value           = "ami-0c55b159cbfafe1f0"
+  ami_value           = "ami-053b0d53c279acc90" # replace this
   instance_type_value = "t2.micro"
-  subnet_id_value     = "subnet-0123456789abcdef0"
+  subnet_id_value     = "subnet-019ea91ed9b5252e7" # replace this
 }
 ```
+
+### `modules/ec2_instance/main.tf`
+```hcl
+provider "aws" {
+  region = "us-east-1"
+}
+
+resource "aws_instance" "example" {
+    ami = var.ami_value
+    instance_type = var.instance_type_value
+    subnet_id = var.subnet_id_value
+    associate_public_ip_address = true
+}
+```
+
+### `modules/ec2_instance/variables.tf`
+```hcl
+variable "ami_value" {
+    description = "value for the ami"
+}
+
+variable "instance_type_value" {
+    description = "value for instance_type"
+}
+
+variable "subnet_id_value" {
+    description = "value for the subnet_id"
+}
+```
+
+### `modules/ec2_instance/outputs.tf`
+```hcl
+output "public-ip-address" {
+  value = aws_instance.example.public_ip
+}
+```
+
+## Step-by-Step Instructions
+
+### Prerequisites
+1. Complete Day-01 and Day-02 first
+2. Replace placeholder values (AMI ID, subnet ID) with values valid for your AWS account/region
+
+### Execute
+```bash
+cd 03-Terraform-Modules
+terraform init
+terraform plan
+terraform apply
+terraform destroy  # clean up when done
+```
+
+### What You'll Learn
+- Module source paths (local `./modules/ec2_instance`)
+- Passing input variables to modules
+- Defining module variables with descriptions
+- Module outputs (e.g., public IP address)
+- Resource reuse through modules
+
+### Validation
+```bash
+terraform fmt -check
+terraform validate
+```
+
+## Next Step
+Proceed to Day-04 to learn about remote backends and state locking.

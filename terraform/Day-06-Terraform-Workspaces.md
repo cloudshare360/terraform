@@ -1,9 +1,124 @@
-# Day-6 | Terraform Zero to Hero — Terraform Workspaces
+# Day-06: Terraform Workspaces
 
-- **Channel:** Abhishek.Veeramalla
-- **Video URL:** http://www.youtube.com/watch?v=5NJfIsMldA8
-- **Playlist:** https://www.youtube.com/playlist?list=PLdpzxOOAlwvI0O4PeKVV1-yJoX2AqIWuf
-- **Published:** 2023-09-22 | **Duration:** 42m 23s
-- **Companion Repo:** https://github.com/iam-veeramalla/terraform-zero-to-hero
+## Learning Objective
+Use Terraform workspaces to manage multiple environments (dev, stage, prod) with isolated state from a single codebase.
 
-Core commands: `terraform workspace new <name>`, `terraform workspace select <name>`, `terraform workspace show`.
+## Source
+Based on [Terraform Zero to Hero - Day 6](https://youtu.be/5NJfIsMldA8) by Abhishek Veeramalla.
+
+## Hands-On Code
+All code for this day lives in `06-Terraform-Workspaces/`.
+
+### Files
+| File | Purpose |
+|------|---------|
+| `main.tf` | AWS provider, variables, EC2 module call with workspace-aware instance type |
+| `terraform.tfvars` | Default AMI value |
+| `modules/ec2_instance/main.tf` | Module: EC2 instance with provider block |
+
+### `main.tf`
+```hcl
+provider "aws" {
+  region = "us-east-1"
+}
+
+variable "ami" {
+  description = "value"
+}
+
+variable "instance_type" {
+  description = "value"
+  type = map(string)
+
+  default = {
+    "dev" = "t2.micro"
+    "stage" = "t2.medium"
+    "prod" = "t2.xlarge"
+  }
+}
+
+module "ec2_instance" {
+  source = "./modules/ec2_instance"
+  ami = var.ami
+  instance_type = lookup(var.instance_type, terraform.workspace, "t2.micro")
+}
+```
+
+### `terraform.tfvars`
+```hcl
+ami = "ami-053b0d53c279acc90"
+```
+
+### `modules/ec2_instance/main.tf`
+```hcl
+provider "aws" {
+    region = "us-east-1"
+}
+
+variable "ami" {
+  description = "This is AMI for the instance"
+}
+
+variable "instance_type" {
+  description = "This is the instance type, for example: t2.micro"
+}
+
+resource "aws_instance" "example" {
+    ami = var.ami
+    instance_type = var.instance_type
+}
+```
+
+## Step-by-Step Instructions
+
+### Prerequisites
+1. Complete Day-01 through Day-05 first
+2. Replace the AMI ID in `terraform.tfvars` with one valid for your region
+
+### Execute
+```bash
+cd 06-Terraform-Workspaces
+
+# List workspaces
+terraform workspace list
+
+# Create and use dev workspace
+terraform workspace new dev
+terraform workspace select dev
+terraform init
+terraform apply
+
+# Create and use prod workspace
+terraform workspace new prod
+terraform workspace select prod
+terraform apply
+
+# Show current workspace
+terraform workspace show
+
+# Switch back to default
+terraform workspace select default
+terraform destroy  # clean up each workspace when done
+```
+
+### What You'll Learn
+- `terraform workspace new <name>` — create isolated state environments
+- `terraform workspace select <name>` — switch between workspaces
+- `terraform workspace show` — display current workspace
+- `terraform.workspace` interpolation — reference current workspace in config
+- `lookup()` function — map workspace names to instance types (dev=t2.micro, stage=t2.medium, prod=t2.xlarge)
+- Each workspace maintains its own `.terraform/terraform.tfstate`
+
+### Validation
+```bash
+terraform fmt -check
+terraform validate
+```
+
+### Important Notes
+- Workspaces are NOT for separating teams — use separate directories/state buckets for that
+- Workspaces are ideal for dev/stage/prod of the same application
+- Backend configuration (remote state) interacts with workspaces — each workspace gets a separate state key
+
+## Next Step
+Proceed to Day-07 to learn about HashiCorp Vault integration with Terraform.

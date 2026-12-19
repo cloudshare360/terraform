@@ -1,37 +1,56 @@
-# Day-2 | Terraform Zero to Hero — Providers, Multi-Region, Multi-Cloud, Variables & Conditions
+# Day-02: Providers, Variables, Conditions & VPC with EC2
 
-- **Channel:** Abhishek.Veeramalla
-- **Video URL:** http://www.youtube.com/watch?v=w-iMDg5fh20
-- **Playlist:** https://www.youtube.com/playlist?list=PLdpzxOOAlwvI0O4PeKVV1-yJoX2AqIWuf
-- **Published:** 2023-09-12 | **Duration:** 41m 44s
-- **Companion Repo:** https://github.com/iam-veeramalla/terraform-zero-to-hero
+## Learning Objective
+Work with multiple AWS providers/regions, use variables and conditional expressions, and provision a VPC with EC2 instances behind an Application Load Balancer.
 
-## Reference HCL Snippets
-```hcl
-provider "aws" {
-  region = "us-east-1"
-}
+## Source
+Based on [Terraform Zero to Hero - Day 2](https://youtu.be/w-iMDg5fh20) by Abhishek Veeramalla.
 
-provider "aws" {
-  alias  = "us_west_2"
-  region = "us-west-2"
-}
+## Hands-On Code
+All code for this day lives in `02-Providers-Variables-Conditions/`.
 
-variable "environment" {
-  type        = string
-  default     = "dev"
-  description = "Target deployment environment"
-}
+### Files
+| File | Purpose |
+|------|---------|
+| `provider.tf` | Terraform required_providers + AWS provider block |
+| `variables.tf` | Input variables (e.g., VPC CIDR) |
+| `main.tf` | VPC, subnets, IGW, route tables, security group, S3 bucket, EC2 instances, ALB |
+| `userdata.sh` | User data script for webserver1 |
+| `userdata1.sh` | User data script for webserver2 |
 
-resource "aws_security_group" "ssh_sg" {
-  name        = "ssh-conditional-sg"
-  description = "Conditional SSH CIDR example"
+## Step-by-Step Instructions
 
-  ingress {
-    from_port   = 22
-    to_port     = 22
-    protocol    = "tcp"
-    cidr_blocks = [var.environment == "prod" ? var.prod_subnet_cidr : var.dev_subnet_cidr]
-  }
-}
+### Prerequisites
+1. Complete Day-01 first
+2. Have AWS credentials configured
+
+### Execute
+```bash
+cd 02-Providers-Variables-Conditions
+terraform init
+terraform plan
+terraform apply
+terraform destroy  # clean up when done
 ```
+
+### What You'll Learn
+- `required_providers` and provider version pinning
+- Input variables with defaults
+- VPC, public subnets, internet gateway, route tables
+- Security groups (HTTP port 80, SSH port 22)
+- EC2 instances with user_data
+- Application Load Balancer with target group and listener
+- S3 bucket creation
+
+### Validation
+```bash
+terraform fmt -check
+terraform validate
+```
+
+### Notes
+- The S3 bucket name `abhisheksterraform2023project` must be globally unique — change it before applying.
+- Replace AMI IDs (`ami-0261755bbcb8c4a84`) with ones valid for your region.
+
+## Next Step
+Proceed to Day-03 to learn about Terraform modules.

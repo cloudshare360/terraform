@@ -1,43 +1,56 @@
-# Day-01: Getting Started with Terraform (Terraform Zero to Hero)
+# Day-01: Getting Started with Terraform
 
-- **Title:** Day-1 | Terraform Zero to Hero | Getting Started with Terraform
-- **Instructor:** Abhishek Veeramalla
-- **Channel:** Abhishek.Veeramalla
-- **Source URL:** https://www.youtube.com/watch?v=fgp-t5SqQmM&list=PLdpzxOOAlwvI0O4PeKVV1-yJoX2AqIWuf&index=1
-- **Published:** 2023-09-11
-- **Duration:** 59m 58s
-- **GitHub Repository:** https://github.com/iam-veeramalla/terraform-zero-to-hero
+## Learning Objective
+Understand Infrastructure as Code (IaC), the Terraform lifecycle, and provision your first EC2 instance on AWS.
 
-## 1. Video Overview
-- Understand Infrastructure as Code (IaC) and why declarative tools replace manual console clicks and ad-hoc scripts.
-- Compare provider-native IaC tools with Terraform's universal API-as-Code approach using HCL.
-- Set up a working Terraform environment locally or in GitHub Codespaces with Dev Containers.
-- Authenticate to AWS and provision a first EC2 instance while debugging realistic errors.
-- Understand the four core Terraform lifecycle commands and the role of terraform.tfstate.
+## Source
+Based on [Terraform Zero to Hero - Day 1](https://youtu.be/fgp-t5SqQmM) by Abhishek Veeramalla.
 
-## 2. Core Workflow & HCL Example
+## Hands-On Code
+All code for this day lives in `01-Getting-Started-with-Terraform/`.
+
+### `main.tf`
 ```hcl
-terraform {
-  required_providers {
-    aws = {
-      source  = "hashicorp/aws"
-      version = "~> 5.0"
-    }
-  }
-}
-
 provider "aws" {
-  region = "us-east-1"
+    region = "us-east-1"  # Set your desired AWS region
 }
 
 resource "aws_instance" "example" {
-  ami           = "ami-0c55b159cbfafe1f0"
-  instance_type = "t2.micro"
-  subnet_id     = "subnet-0123456789abcdef0"
-  key_name      = "aws_login"
-
-  tags = {
-    Name = "terraform-day1-demo"
-  }
+    ami           = "ami-0c55b159cbfafe1f0"  # Specify an appropriate AMI ID
+    instance_type = "t2.micro"
 }
 ```
+
+## Step-by-Step Instructions
+
+### Prerequisites
+1. Install Terraform (see `devcontainer` setup or [download](https://developer.hashicorp.com/terraform/downloads))
+2. Configure AWS credentials:
+   ```bash
+   aws configure
+   ```
+3. Choose a valid AMI ID for your region (the example uses `ami-0c55b159cbfafe1f0` for us-east-1)
+
+### Execute
+```bash
+cd 01-Getting-Started-with-Terraform
+terraform init
+terraform plan
+terraform apply
+terraform destroy  # clean up when done
+```
+
+### What You'll Learn
+- Writing a `provider "aws"` block
+- Declaring an `aws_instance` resource
+- The four core Terraform commands: `init`, `plan`, `apply`, `destroy`
+- How `terraform.tfstate` tracks your infrastructure
+
+### Validation
+```bash
+terraform fmt -check
+terraform validate
+```
+
+## Next Step
+Proceed to Day-02 to learn about providers, variables, and conditions.
