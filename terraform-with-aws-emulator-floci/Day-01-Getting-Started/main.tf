@@ -51,9 +51,9 @@ variable "ami_id" {
 }
 
 variable "subnet_id" {
-  description = "Subnet ID for the EC2 instance (Floci accepts any value)"
+  description = "Subnet ID for the EC2 instance (optional, Floci uses default)"
   type        = string
-  default     = "subnet-0123456789abcdef0"
+  default     = ""
 }
 
 variable "key_name" {
@@ -65,7 +65,6 @@ variable "key_name" {
 resource "aws_instance" "example" {
   ami           = var.ami_id
   instance_type = var.instance_type
-  subnet_id     = var.subnet_id
   key_name      = var.key_name
 
   tags = {
