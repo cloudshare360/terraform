@@ -60,7 +60,7 @@ terraform fmt -check
 terraform validate
 ```
 
-## Clean Up / Destroy
+### Clean Up / Destroy
 
 To destroy all resources created by this configuration and avoid AWS charges:
 
